@@ -1,6 +1,6 @@
 on:
   push:
-    branches: [ main ]
+    branches: [ Bash-CI ]
     paths:
       - '**.sh' # Only triggers if an sh file is added or modified
 
