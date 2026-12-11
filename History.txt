@@ -1,0 +1,760 @@
+    1  cd v1-2/
+    2  clear
+    3  git clone git@github.com:garrflo33/devsopsProj.git
+    4  cd devsopsProj
+    5  git switch main
+    6  git pull origin main
+    7  git switch -c TWO-V1
+    8  git branch
+    9  nano count2.sh
+   10  cat coun2.sh
+   11  clear
+   12  cat count2.sh 
+   13  bash count2.sh
+   14  git add count2.sh
+   15  git commit -m "TWO-V1: Change count2 to TWO(2)"
+   16  git push -u origin TWO-V1
+   17  cd ..
+   18  mkdir v2-2
+   19  cd v2-2
+   20  clear
+   21  git clone git@github.com:garrflo33/devsopsProj.git
+   22  cd devsopsProj
+   23  git switch main
+   24  git pull origin main
+   25  git branch
+   26  git switch -c TWO-V2
+   27  git branch
+   28  nano count2.sh
+   29  cat count2.sh
+   30  git add count2.sh
+   31  git commit -m "TWO-V2: Change count2 to 2(TWO)"
+   32  git push -u origin TWO-V2
+   33  gh --version
+   34  gh auth status
+   35  gh auth login
+   36  clear
+   37  ls
+   38  cd devops/
+   39  ls
+   40  mkdir lab6work
+   41  clear
+   42  cd lab6work/
+   43  clear
+   44  gh --version
+   45  gh auth status
+   46  gh auth login
+   47  clear
+   48  gh auth status
+   49  nano q1.sh
+   50  chmod +x q1.sh
+   51  ./q1.sh
+   52  date
+   53  gh repo view garrflo33/lab6 --json name,visibility,defaultBranchRef
+   54  ls
+   55  mkdir collabwork
+   56  cd collabwork/
+   57  git clone git@github.com:star7075/lab6.git
+   58  ls
+   59  cd lab6/
+   60  echo "Push access test" > collaborator-test.txt
+   61  ls
+   62  git add collaborator-test.txt
+   63  git commit -m "Testing collaborator push access"
+   64  git push origin main
+   65  ls
+   66  cd devops/
+   67  ls
+   68  cd lab6work/
+   69  nano q2.sh
+   70  chmod +x q2.sh
+   71  ./q2.sh garflo468
+   72  cat q2.sh 
+   73  gh api repos/garrflo33/lab6/invitations   --jq '.[] | {invitee: .invitee.login, permissions: .permissions}'
+   74  gh api repos/garrflo33/lab6/collaborators/garflo468/permission   --jq '{username: .user.login, permission: .permission}'
+   75  gh api repos/garrflo33/lab6/invitations   --jq '.[] | .invitee.login'
+   76  clear
+   77  gh api repos/garrflo33/lab6/invitations   --jq '.[] | .invitee.login'
+   78  ls
+   79  mkdir altGHaccount
+   80  cd altGHaccount/
+   81  gh auth login
+   82  clear
+   83  gh api user --jq '.login'
+   84  git clone git@github.com:garrflo33/lab6.git
+   85  cd lab6
+   86  ls
+   87  echo "Hello from collaborator garflo468" > collaborator-test.txt
+   88  git add collaborator-test.txt
+   89  git commit -m "Test collaborator push access"
+   90  git push origin main
+   91  date
+   92  $ gh api user --jq '.login'
+   93  gh auth login
+   94  $ gh api user --jq '.login'
+   95  gh api user --jq '.login'
+   96  clear
+   97  nano q3.sh
+   98  chmod +x q3.sh
+   99  ./q3.sh 
+  100  gh api repos/garrflo33/lab6/invitations --jq '.[] | .invitee.login'
+  101  ls
+  102  cd devops/
+  103  ]ls
+  104  ls
+  105  cd ..
+  106  ls -la ~/.ssh
+  107  cat ~/.ssh/id_ed25519.pub 
+  108  ssh -T git@github.com
+  109  gh auth status
+  110  ls
+  111  mkdir CA1practice
+  112  ls
+  113  cd CA1practice/
+  114  git remote -v
+  115  git status
+  116  git clone git@github.com:garrflo33/CA1-practice.git
+  117  git clone git@github.com:garrflo33/ca1-practice.git
+  118  git clone git@github.com:garrflo33/ca1_practice.git
+  119  clear
+  120  git remote -v
+  121  git status
+  122  ls
+  123  cd ca1_practice/
+  124  git remote -v
+  125  git status
+  126  nano hello.sh
+  127  git add hello.sh 
+  128  git commit -m "first commit of hello.sh" hello.sh 
+  129  git status
+  130  git log --oneline -3
+  131  git push origin head
+  132  git push origin main
+  133  git branch
+  134  git branch CA1-test
+  135  git status
+  136  git branch
+  137  git switch CA1-test 
+  138  git branch
+  139  nano file.txt
+  140  git add file.txt 
+  141  git commit -m "Add branch test file" file.txt 
+  142  git status
+  143  git log --oneline
+  144  ls
+  145  git push CA1-test
+  146  git branch
+  147  git branch -a
+  148  clear
+  149  git push origin CA1-test
+  150  git switch main
+  151  git pull origin main
+  152  git log --oneline -5
+  153  ls
+  154  git tag
+  155  git tag v1.0
+  156  git tag
+  157  git push origin v1.0
+  158  git branch
+  159  git switch -c CONFLICT-1
+  160  ls
+  161  nano hello.sh 
+  162  git add hello.sh
+  163  git commit -m "Update hello form branch 1" hello.sh 
+  164  git switch main
+  165  git switch -c CONFLICT-2
+  166  nano hello.sh 
+  167  git add hello.sh 
+  168  git commit -m "Update hello from branch 2"
+  169  git merge CONFLICT-1
+  170  git status
+  171  cat hello.sh 
+  172  nano hello.sh
+  173  cat hello.sh 
+  174  git add hello.sh 
+  175  git status
+  176  git commit -m "Resolve merge conflict"
+  177  git log --oneline --graph --all
+  178  clear
+  179  gh auth status
+  180  gh repo view
+  181  ls
+  182  cd CA1practice/
+  183  git clone git clone git@github.com:garrflo33/ca1_second.git
+  184  git clone git@github.com:garrflo33/ca1_second.git
+  185  clear
+  186  cd ca1_second/
+  187  ls
+  188  git remote -v
+  189  git status
+  190  cp ../ca1_practice/hello.sh .
+  191  ls
+  192  cat hello.sh 
+  193  ls
+  194  mkdir CA1
+  195  cd CA1
+  196  git clone git@github@.com:pearse1104/CA1-CLOUD
+  197  git clone git@github@.com:pearse1104/CA1-CLOUD.git
+  198  clear
+  199  git clone git@github@.com: pearse1104/CA1-CLOUD.git
+  200  clear
+  201  git clone git@github.com:pearse1104/CA1-CLOUD.git
+  202  ls
+  203  cd CA1-CLOUD/
+  204  LS
+  205  ls
+  206  clear
+  207  bash user.sh 
+  208  ls
+  209  cat myID.txt 
+  210  git branch
+  211  git remote add origin git@github.com:garrflo33/devopsCA1cloud.git
+  212  clear
+  213  git remote -v
+  214  clear
+  215  git remote add origin git@github.com:garrflo33/devopsCA1cloud.git
+  216  clear
+  217  cd ..
+  218  ls
+  219  cd CA1-CLOUD/
+  220  LS
+  221  ls
+  222  git status
+  223  git branch
+  224  clear
+  225  git remote add second git@github.com:garrflo33/devopsCA1cloud.git
+  226  git remote -v
+  227  git add .
+  228  git commit -m "added files" 
+  229  git push -u second main
+  230  git clone git@github.com:pearse1104/X00227372.git
+  231  cd X00227372/
+  232  LS
+  233  ls
+  234  cd ..
+  235  ls
+  236  cd X00227372/
+  237  cp .. user.sh/.
+  238  cp .. user.sh .
+  239  clear
+  240  cp ./../user.sh .
+  241  ls
+  242  bash user.sh 
+  243  git remote
+  244  git remote -v
+  245  git status
+  246  git add .
+  247  git commit -m "adding myID and user" 
+  248  git push
+  249  git branch
+  250  git switch myCloudBranch
+  251  git switch -c  myCloudBranch
+  252  clear
+  253  git switch -c myCloudBranch
+  254  branch
+  255  git branch
+  256  clear
+  257  nano myID.txt 
+  258  git add myID.txt 
+  259  git commit -m "Second Version"
+  260  git push
+  261  #clear
+  262  clear
+  263  git status
+  264  git push -u origin myCloudBranch
+  265  history > history.txt
+  266  git add .
+  267  git branch
+  268  ls
+  269  git rm history.txt 
+  270  clear
+  271  git branch main
+  272  clear
+  273  git switch main
+  274  clear
+  275  ls
+  276  git branch
+  277  git add .
+  278  git commit -m "history"
+  279  git push
+  280  git pull
+  281  clear
+  282  git status
+  283  git pull
+  284  git config pull.rebase false
+  285  clear
+  286  ls
+  287  git add .
+  288  git commit
+  289  git branch
+  290  ls
+  291  git switch myCloudBranch 
+  292  ls
+  293  git pull
+  294  git add .
+  295  git commit 
+  296  git push
+  297  ls
+  298  git switch main
+  299  ls
+  300  git add .
+  301  git commit
+  302  git push
+  303  ls
+  304  cd devops/
+  305  ls
+  306  mkdir lab9
+  307  cd lab
+  308  cd lab9
+  309  clear
+  310  ls
+  311  clear
+  312  nano validate-data.sh
+  313  chmod +x validate-data.sh 
+  314  clear
+  315  ls
+  316  bash validate-data.sh "Garreth Flood" "0877681522"
+  317  bash validate-data.sh "Garreth Flood is very good" "0877681522"
+  318  bash validate-data.sh "Garreth Flood" "08776815221111111111"
+  319  cat validate-data.sh q
+  320  clear
+  321  ls
+  322  bash validate-data.sh "Garreth Flood" "0878681522"
+  323  bash validate-data.sh "Garreth Flood" "08776815221111111111"
+  324  bash validate-data.sh "Garreth Flood is very good" "0877681522"
+  325  cat validate-data.sh 
+  326  date
+  327  ls
+  328  clear
+  329  mkdir .github/workflows
+  330  clear
+  331  git clone git@github.com:garrflo33/lab9.git
+  332  c;ear
+  333  clear
+  334  ls
+  335  cd lab9/
+  336  ls
+  337  clear
+  338  ls
+  339  cd ..
+  340  ls
+  341  cp validate-data.sh ./lab9/lab9
+  342  cd lab9/
+  343  ls
+  344  cat lab9 
+  345  clear
+  346  ls
+  347  cd ..
+  348  ls
+  349  rm lab9/
+  350  rm -d lab9/
+  351  cd lab9/
+  352  rm lab9 
+  353  ..
+  354  cd ..
+  355  clear
+  356  rm lab9/
+  357  rm -d lab9/
+  358  cd lab9/
+  359  ls
+  360  clear
+  361  cd ,,
+  362  cd ..
+  363  ls
+  364  sudo rm -rf lab9/
+  365  ls
+  366  clear
+  367  git init
+  368  clear
+  369  ls
+  370  mkdir .github/workflows
+  371  mkdir -p .github/workflows
+  372  clear
+  373  ls
+  374  clear
+  375  ls
+  376  nano .github/workflows/basictests.yml
+  377  ls -R .github
+  378  git add .
+  379  git commit -m "added validate script and gh actions yaml"
+  380  git push -u origin
+  381  git push
+  382  git remote add origin git@github.com:garrflo33/lab9.git
+  383  git status
+  384  git push
+  385  git push --set-upstream origin master
+  386  git status 
+  387  git remote -v
+  388  clear
+  389  git add .
+  390  git commit "added script and yaml"
+  391  git commit -m "added script and yaml"
+  392  clear
+  393  git push
+  394  cat .github/workflows/basictests.yml
+  395  git status
+  396  git branch
+  397  cat .github/workflows/basictests.yml
+  398  lear
+  399  clear
+  400  git switch -c test
+  401  git status
+  402  clear
+  403  git status
+  404  clear
+  405  git branch
+  406  nano validate-data.sh 
+  407  cat validate-data.sh 
+  408  git add .
+  409  git commit -m "new branch, changed script"
+  410  git push -u test
+  411  git push -u origin test
+  412  nano .github/workflows/basictests.yml
+  413  clear
+  414  git add .
+  415  git commit -m "fixed actions test"
+  416  git branch 
+  417  git push
+  418  history>history.txt
+  419  nano history.txt 
+  420  cat history.txt 
+  421  clear
+  422  git add history.txt 
+  423  git commit -m "history time"
+  424  git push
+  425  ls
+  426  cd devops/
+  427  ls
+  428  mkdir lab10
+  429  cd lab10
+  430  clear
+  431  ls
+  432  tar xvf doc.tar
+  433  cd docker-bash/
+  434  ls
+  435  cat dockerfile 
+  436  docker build -t bash
+  437  docker build -t bash .
+  438  docker run -t bash
+  439  ls
+  440  cd ..
+  441  ls
+  442  cd docker-your-bash/
+  443  ls
+  444  clear
+  445  cat urhellow.sh 
+  446  cd devops/
+  447  cd lab10/
+  448  ls
+  449  cd docker-your-bash/
+  450  ls
+  451  nano dockerfile
+  452  docker build -t ur-bash .
+  453  ls
+  454  clear
+  455  nano dockerfile 
+  456  docker build -t ur-bash .
+  457  docker run -t ur-bash
+  458  cat dockerfile 
+  459  ls
+  460  cat urhellow.sh 
+  461  nano urhellow.sh 
+  462  docker build -t ur-bash .
+  463  docker run -t ur-bash
+  464  cat dockerfile
+  465  docker images
+  466  cd ..
+  467  ls
+  468  docker-py2test/
+  469  cd docker-py2test/
+  470  clear
+  471  ls
+  472  cat dockerfile 
+  473  docker build -t py2test .
+  474  docker run -t py2test
+  475  docker images
+  476  clear
+  477  cd ..
+  478  ls
+  479  cd docker-py3test/
+  480  ls
+  481  cat main.py 
+  482  nano dockerfile
+  483  ls
+  484  clear
+  485  docker build -t py3test .
+  486  docker run -t py3test
+  487  cat dockerfile 
+  488  docker images
+  489  cd ..
+  490  ls
+  491  docker run -it Debian bash
+  492  docker images
+  493  docker exit 3cda3ca472ce
+  494  docker stop $(docker ps -q)
+  495  docker run -it ubuntu bash
+  496  docker run -it debian bash
+  497  docker run -it fedora bash
+  498  docker ps
+  499  docker ps -a
+  500  docker images
+  501  ls
+  502  mkdir CA2
+  503  cd CA2
+  504  CLEAR
+  505  cls
+  506  clear
+  507  git clone git@github.com:pearse/DevOpsCA2q1
+  508  clear
+  509  git clone git@github.com:pearse/DevOpsCA2q1.git
+  510  cd ..
+  511  git clone git@github.com:pearse/DevOpsCA2q1.git
+  512  clear
+  513  git clone git@github.com:pearse/DevOpsCA2q1.git
+  514  git clone git@github.com:pearse1104/DevOpsCA2q1.git
+  515  ls
+  516  cd DevOpsCA2q1/
+  517  ls
+  518  mkdir .github/workflows
+  519  clear
+  520  yml
+  521  ls
+  522  mkdir .github/workflows
+  523  cd ..
+  524  mkdir .github.workflows
+  525  ls
+  526  mkdir .github/workflows
+  527  clear
+  528  ls
+  529  cd DevOpsCA2q1/
+  530  ls
+  531  mv cicd.yml .github/workflows/cicd.yml
+  532  clear
+  533  ls
+  534  mv cicd.yml ..
+  535  cd ..
+  536  ls
+  537  mv cicd.yml .github/workflows/cicd.yml
+  538  mkdir .github
+  539  ls
+  540  cd .github
+  541  mkdir workflows
+  542  cd workflows
+  543  cd ..
+  544  clear
+  545  mv cicd.yml .github/workflows
+  546  clear
+  547  cd .github
+  548  cd workflows/
+  549  ls
+  550  cd ..
+  551  clear
+  552  git@github.com:garrflo33/DevOpsCA2q1.git
+  553  clear
+  554  git remote add origin git@github.com:garrflo33/DevOpsCA2q1.git
+  555  clear
+  556  cd
+  557  ls
+  558  cd CA2
+  559  LS
+  560  ls
+  561  git init
+  562  clear
+  563  git remote add origin git@github.com:garrflo33/DevOpsCA2q1.git
+  564  ls
+  565  mkdir .github
+  566  cd .github
+  567  mkdir workflows
+  568  cd workflows/
+  569  cd ..
+  570  ls
+  571  cd DevOpsCA2q1/
+  572  ls
+  573  mv index.html ../CA2
+  574  cd ..
+  575  ls
+  576  CD CA2
+  577  cd CA2
+  578  ls
+  579  ..
+  580  cd ..
+  581  clea
+  582  clear
+  583  mv .github/workflows/cicd.yml ./CA2/.github/workflows/
+  584  ls
+  585  cd CA2
+  586  cd .github
+  587  cd workflows/
+  588  ls
+  589  clear
+  590  cd ..
+  591  git add .
+  592  git commit -m "First commit"
+  593  git push -u origin main
+  594  git push -u origin 
+  595  git push 
+  596  git push --set-upstream origin master
+  597  git pull
+  598  cat index.html 
+  599  nano index.html 
+  600  git add .
+  601  git commit -m "changed html"
+  602  git push
+  603  git branch
+  604  git pull
+  605  git ls
+  606  ls
+  607  git index.html
+  608  cat index.html 
+  609  nano ls 
+  610  nano index.html 
+  611  git add .
+  612  git commit -m "not on"
+  613  git push
+  614  git pull
+  615  nano index.html 
+  616  git add .
+  617  git commit -m "end"
+  618  git push
+  619  git branch
+  620  git branch main
+  621  git branch
+  622  git switch main
+  623  ls
+  624  git pull
+  625  nano index.html 
+  626  git add .
+  627  git commit -m "sad face"
+  628  git push
+  629  git push --set-upstream origin main
+  630  git status
+  631  nano index.html 
+  632  y
+  633  git push
+  634  messed up with the branches moving on before i fail 
+  635  whoami > Me.txt
+  636  history > History.txt
+  637  git add .
+  638  git commit -m "last commit"
+  639  git push
+  640  cd ..
+  641  clear
+  642  git clone git@github.com:pearse1104/DevOpsCA2q2
+  643  cd DevOpsCA2q2
+  644  ls
+  645  nano bash-ci.yml 
+  646  nnao bash-ci.yml 
+  647  nano bash-ci.yml 
+  648  ls
+  649  nano bash-ci.yml 
+  650  cd ..
+  651  mdkir CA2q2
+  652  mkdir CA2q2
+  653  ls
+  654  cd CA2q2
+  655  https://github.com/garrflo33/DevOpsCA2q2.git
+  656  git init
+  657  https://github.com/garrflo33/DevOpsCA2q2.git
+  658  git remote add origin https://github.com/garrflo33/DevOpsCA2q2.git
+  659  git branch
+  660  cd ..
+  661  ls
+  662  cp DevOpsCA2q/hello.sh CA2q2
+  663  cd DevOpsCA2q2
+  664  ls
+  665  mv hello.sh ../CA2q2
+  666  mv index.html ../CA2q2
+  667  cd ..
+  668  cd CA2q2
+  669  ls
+  670  mkdir .github
+  671  cd .github
+  672  mkdir workflows
+  673  ls
+  674  cd ..
+  675  cd DevOpsCA2q2
+  676  mv bash-ci.yml ../CA2q2/.github/workflows
+  677  cd ..
+  678  ls
+  679  cd CA2q2
+  680  ls
+  681  cd .github/workflows/
+  682  ls
+  683  cat bash-ci.yml 
+  684  cd ..
+  685  git add .
+  686  git commit -m "first commit"
+  687  git branch -M main
+  688  git branch
+  689  git push -u origin main
+  690  git remote add origin https://github.com/garrflo33/DevOpsCA2q2.git
+  691  clear
+  692  git push
+  693  git push --set-upstream origin main
+  694  git status
+  695  ls
+  696  git remote add origin git@github.com:garrflo33/DevOpsCA2q2.git
+  697  git push -u origin main
+  698  git@github.com:garrflo33/DevOpsCA2q2.git
+  699  git clone git@github.com:garrflo33/DevOpsCA2q2.git
+  700  ls
+  701  mv hello.sh ./DevOpsCA2q2/
+  702  ls
+  703  mv index.html ./DevOpsCA2q2/
+  704  cd DevOpsCA2q2/
+  705  mkdir .github
+  706  cd .github/
+  707  mkdir workflows
+  708  cd ..
+  709  mv .github/workflows/bash-ci.yml ./DevOpsCA2q2/.github/workflows/
+  710  cd DevOpsCA2q2/
+  711  ls
+  712  git branch
+  713  git add .
+  714  git commit 
+  715  git commit -m "first commit"
+  716  git push -u origin main
+  717  ls
+  718  cat hello.sh 
+  719  nano hello.sh 
+  720  chmod u+x hello.sh 
+  721  bash hello.sh 
+  722  git add .
+  723  git commit -m "second commit2
+  724  git commit -m "second commit"
+  725  git push
+  726  cd .github/
+  727  cd workflows/
+  728  nano bash-ci.yml 
+  729  git add .
+  730  git commit -m "changed yml file"
+  731  git push
+  732  git ..
+  733  cd ..
+  734  clear
+  735  git branch 
+  736  git branch BASH-CI
+  737  git switch BASH-CI 
+  738  git branch
+  739  ls
+  740  nano hello.sh 
+  741  git add .
+  742  git commit -m "push for new branch2
+  743  git commit -m "push for new branch"
+  744  git push
+  745  git push --set-upstream origin BASH-CI
+  746  cd .github/workflows/
+  747  nano bash-ci.yml 
+  748  nano he
+  749  ls
+  750  cd ..
+  751  ls
+  752  cd ..
+  753  nano hello.sh 
+  754  git add .
+  755  git commit -m "checking if works"
+  756  git push
+  757  branch switch main
+  758  git switch main
+  759  whoami > Me.txt
+  760  history > History.txt
